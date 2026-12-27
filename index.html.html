@@ -1,0 +1,1603 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Muang Ake Golf Battle — 30 ธ.ค. 2026</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Font Awesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <!-- Google Fonts: Google Sans Thai Loopless (via Noto Sans Thai / Google Sans CDN) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Thai:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/gh/nicholasng/google-sans-thai-loopless@main/css/google-sans-thai-loopless.css" rel="stylesheet">
+    <style>
+        html {
+            font-size: 16px;
+        }
+        body {
+            font-family: 'Google Sans Thai Loopless', 'Noto Sans Thai', -apple-system, BlinkMacSystemFont, sans-serif;
+            background-color: #f1f5f9;
+            color: #0f172a;
+            -webkit-tap-highlight-color: transparent;
+        }
+        .no-scrollbar::-webkit-scrollbar { display: none; }
+        .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+        .tap-active:active { transform: scale(0.96); }
+    </style>
+</head>
+<body class="min-h-screen flex flex-col">
+
+    <!-- ==================== HEADER ==================== -->
+    <header class="bg-[#064e3b] text-white shadow-md sticky top-0 z-40">
+        <div class="max-w-4xl mx-auto px-3 sm:px-4 pt-3 pb-2.5 flex items-center justify-between gap-2">
+            <div class="flex items-center gap-2.5 min-w-0">
+                <div class="w-10 h-10 rounded-xl bg-amber-400 text-[#064e3b] flex items-center justify-center font-black text-lg shadow shrink-0">
+                    <i class="fa-solid fa-golf-ball-tee"></i>
+                </div>
+                <div class="min-w-0">
+                    <h1 id="hdr-title" class="text-base sm:text-lg font-bold leading-tight truncate">Muang Ake Golf Battle</h1>
+                    <p id="hdr-subtitle" class="text-[11px] sm:text-xs text-emerald-200 truncate">30 ธ.ค. 2026 • สนามกอล์ฟเมืองเอก (Muang Ake)</p>
+                </div>
+            </div>
+            <span id="hdr-mode-badge" class="bg-emerald-800/90 border border-emerald-600/70 text-emerald-100 text-[11px] font-bold px-2.5 py-1 rounded-full whitespace-nowrap shrink-0">
+                Scramble แยกพัตต์
+            </span>
+        </div>
+
+        <!-- 4 Main Navigation Tabs -->
+        <nav class="bg-white border-b border-slate-200">
+            <div class="max-w-4xl mx-auto grid grid-cols-4">
+                <button onclick="switchTab('leaderboard')" id="tab-leaderboard" class="py-2.5 text-xs sm:text-sm font-bold flex items-center justify-center gap-1.5 border-b-[3px] border-[#064e3b] text-[#064e3b] transition">
+                    <i class="fa-solid fa-chart-simple"></i>
+                    <span>ตารางคะแนน</span>
+                </button>
+                <button onclick="switchTab('scoring')" id="tab-scoring" class="py-2.5 text-xs sm:text-sm font-bold flex items-center justify-center gap-1.5 border-b-[3px] border-transparent text-slate-500 hover:text-slate-800 transition">
+                    <i class="fa-solid fa-pen-to-square"></i>
+                    <span>ลงคะแนน</span>
+                </button>
+                <button onclick="switchTab('awards')" id="tab-awards" class="py-2.5 text-xs sm:text-sm font-bold flex items-center justify-center gap-1.5 border-b-[3px] border-transparent text-slate-500 hover:text-slate-800 transition">
+                    <i class="fa-solid fa-trophy"></i>
+                    <span>สรุปรางวัล</span>
+                </button>
+                <button onclick="switchTab('settings')" id="tab-settings" class="py-2.5 text-xs sm:text-sm font-bold flex items-center justify-center gap-1.5 border-b-[3px] border-transparent text-slate-500 hover:text-slate-800 transition">
+                    <i class="fa-solid fa-gear"></i>
+                    <span>ตั้งค่า</span>
+                </button>
+            </div>
+        </nav>
+    </header>
+
+    <!-- ==================== MAIN CONTENT ==================== -->
+    <main class="max-w-4xl w-full mx-auto px-3 sm:px-4 py-4 flex-1 pb-24">
+
+        <!-- ========== TAB 1: LEADERBOARD ========== -->
+        <section id="view-leaderboard" class="space-y-4">
+
+            <!-- TEAM BATTLE Card (Ryder Cup Style: Blue vs Red) -->
+            <div class="bg-white rounded-2xl shadow-sm border border-slate-200 overflow-hidden">
+                <div class="px-4 py-2.5 border-b border-slate-100 flex items-center justify-between gap-2">
+                    <div class="flex items-center gap-2 font-bold text-[#064e3b] text-sm sm:text-base">
+                        <i class="fa-solid fa-shield-halved text-amber-500"></i>
+                        <span>TEAM BATTLE</span>
+                    </div>
+                    <span id="tb-mode-label" class="bg-[#064e3b] text-white text-[11px] font-bold px-3 py-1 rounded-full">
+                        Scramble แยกพัตต์
+                    </span>
+                </div>
+
+                <!-- Blue vs Red Team Panels -->
+                <div class="relative grid grid-cols-2">
+                    <!-- Center VS Badge -->
+                    <div class="pointer-events-none absolute inset-0 flex items-center justify-center z-10">
+                        <div class="w-11 h-11 sm:w-14 sm:h-14 rounded-full bg-amber-400 text-[#0f172a] border-4 border-white shadow-xl flex items-center justify-center font-black italic text-base sm:text-xl tracking-tight">
+                            VS
+                        </div>
+                    </div>
+                    <!-- Team 1 (Blue) -->
+                    <div class="bg-[#00337c] text-white px-2.5 sm:px-5 pt-4 pb-3 flex flex-col items-center justify-between">
+                        <div class="text-xs sm:text-sm font-bold uppercase tracking-wide text-blue-100" id="tb-t1-name">ทีม 1</div>
+                        <div id="tb-t1-players" class="flex items-end justify-center gap-4 sm:gap-6 my-3 flex-wrap"></div>
+                        <div class="text-center">
+                            <div id="tb-t1-score" class="text-3xl sm:text-4xl font-bold leading-none">-</div>
+                            <div id="tb-t1-sub" class="text-[11px] text-blue-200 mt-1">0/18 หลุม</div>
+                        </div>
+                    </div>
+                    <!-- Team 2 (Red) -->
+                    <div class="bg-[#991b1b] text-white px-2.5 sm:px-5 pt-4 pb-3 flex flex-col items-center justify-between border-l-2 border-white/20">
+                        <div class="text-xs sm:text-sm font-bold uppercase tracking-wide text-red-100" id="tb-t2-name">ทีม 2</div>
+                        <div id="tb-t2-players" class="flex items-end justify-center gap-4 sm:gap-6 my-3 flex-wrap"></div>
+                        <div class="text-center">
+                            <div id="tb-t2-score" class="text-3xl sm:text-4xl font-bold leading-none">-</div>
+                            <div id="tb-t2-sub" class="text-[11px] text-red-200 mt-1">0/18 หลุม</div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Match Status + Hole-by-Hole Dots 1-18 -->
+                <div class="bg-slate-50 border-t border-slate-200 px-3 py-2.5 space-y-2">
+                    <div class="flex items-center justify-between gap-2">
+                        <span class="text-[11px] font-semibold text-slate-500">แตะที่รูปผู้เล่นเพื่อลงคะแนนคนนั้น</span>
+                        <span id="tb-status" class="text-xs font-bold bg-slate-200 text-slate-700 px-2.5 py-0.5 rounded-full">รอผล</span>
+                    </div>
+                    <div id="tb-hole-dots" class="flex items-center justify-center gap-1 flex-wrap"></div>
+                    <!-- Team Battle Power / Progress Bar -->
+                    <div class="w-full h-2.5 rounded-full overflow-hidden flex bg-slate-200 mt-1">
+                        <div id="tb-bar-t1" class="bg-[#00337c] h-full transition-all duration-500" style="width: 50%"></div>
+                        <div id="tb-bar-t2" class="bg-[#991b1b] h-full transition-all duration-500" style="width: 50%"></div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Next Hole Banner -->
+            <div class="bg-[#064e3b] text-white rounded-2xl p-3.5 sm:p-4 flex items-center justify-between gap-3 shadow-sm">
+                <div class="flex items-center gap-3 min-w-0">
+                    <div class="bg-amber-400 text-[#064e3b] rounded-xl w-12 h-12 flex flex-col items-center justify-center shrink-0 shadow">
+                        <span class="text-[9px] font-bold leading-none">หลุม</span>
+                        <span id="nh-num" class="text-xl font-black leading-tight">1</span>
+                    </div>
+                    <div class="min-w-0">
+                        <div id="nh-title" class="text-xs sm:text-sm font-bold text-amber-300 truncate">หลุม 1 • OUT</div>
+                        <div id="nh-detail" class="text-xs sm:text-sm font-semibold text-white truncate">Par 4 (HC 15) • ขาว 332y • แดง 300y</div>
+                    </div>
+                </div>
+                <button onclick="openScoringHole(nextUnplayedHole())" class="bg-emerald-700 hover:bg-emerald-600 border border-emerald-500 text-white text-xs sm:text-sm font-bold px-3.5 py-2 rounded-xl whitespace-nowrap shrink-0 tap-active transition">
+                    ลงสกอร์ <i class="fa-solid fa-chevron-right ml-1 text-[10px]"></i>
+                </button>
+            </div>
+
+            <!-- Course Scorecard Strip (H1-H18) -->
+            <div class="bg-white rounded-2xl shadow-sm border border-slate-200 p-3 sm:p-4 space-y-2.5">
+                <div class="flex items-center justify-between gap-2 text-xs">
+                    <span class="font-bold text-[#064e3b]"><i class="fa-solid fa-flag mr-1 text-emerald-600"></i> สกอร์การ์ดสนาม (เลื่อนดูหลุม 1-18)</span>
+                    <span id="course-par-total" class="font-bold text-slate-600">รวม Par 72 • ขาว 6,144y</span>
+                </div>
+                <div id="lb-hole-strip" class="flex gap-2 overflow-x-auto no-scrollbar pb-1"></div>
+            </div>
+
+            <!-- Filter Pills -->
+            <div id="filter-pills" class="flex gap-2 overflow-x-auto no-scrollbar pb-1"></div>
+
+            <!-- Individual Leaderboard Table -->
+            <div class="bg-white rounded-2xl shadow-sm border border-slate-200 overflow-hidden">
+                <div class="px-4 py-3 border-b border-slate-100 flex items-center justify-between">
+                    <h2 class="text-sm font-bold text-[#064e3b] flex items-center gap-2">
+                        <i class="fa-solid fa-ranking-star text-amber-500"></i> ตารางคะแนนบุคคล
+                    </h2>
+                    <span class="text-[11px] text-slate-400">กดที่ชื่อเพื่อลงคะแนน</span>
+                </div>
+                <div class="overflow-x-auto">
+                    <table class="w-full text-xs sm:text-sm">
+                        <thead class="bg-slate-50 text-slate-500 text-[11px] border-b border-slate-200">
+                            <tr>
+                                <th class="py-2.5 px-3 text-center w-10">#</th>
+                                <th class="py-2.5 px-2 text-left">นักกอล์ฟ</th>
+                                <th class="py-2.5 px-2 text-center">หลุม</th>
+                                <th class="py-2.5 px-2 text-center">Gross</th>
+                                <th class="py-2.5 px-2 text-center">HC</th>
+                                <th class="py-2.5 px-2 text-center">Net</th>
+                                <th class="py-2.5 px-3 text-center">Pts</th>
+                            </tr>
+                        </thead>
+                        <tbody id="leaderboard-tbody" class="divide-y divide-slate-100"></tbody>
+                    </table>
+                </div>
+            </div>
+        </section>
+
+        <!-- ========== TAB 2: SCORING ========== -->
+        <section id="view-scoring" class="hidden space-y-3">
+            <!-- Top Navigation Bar inside Scoring -->
+            <div class="flex items-center justify-between gap-2">
+                <button onclick="switchTab('leaderboard')" class="bg-white hover:bg-slate-50 border border-slate-200 text-[#064e3b] font-bold text-xs px-3 py-2 rounded-xl shadow-xs tap-active inline-flex items-center gap-1.5">
+                    <i class="fa-solid fa-house"></i> หน้าแรก
+                </button>
+                <div id="sc-focus-bar" class="hidden items-center gap-2">
+                    <span id="sc-focus-name" class="text-xs font-bold bg-amber-100 text-amber-900 border border-amber-300 px-3 py-1.5 rounded-xl">โฟกัส: -</span>
+                    <button onclick="clearPlayerFocus()" class="bg-white hover:bg-slate-50 border border-slate-200 text-slate-700 text-xs font-bold px-3 py-1.5 rounded-xl tap-active">ดูทุกคน</button>
+                </div>
+            </div>
+
+            <!-- Hole Header Card (Large Mobile-Friendly Typography) -->
+            <div class="bg-white rounded-2xl shadow-sm border border-slate-200 p-3.5 sm:p-4">
+                <div class="flex items-center justify-between gap-2">
+                    <button onclick="changeHole(-1)" class="w-12 h-12 rounded-xl bg-slate-100 hover:bg-slate-200 border border-slate-200 text-slate-700 flex items-center justify-center text-lg shrink-0 tap-active">
+                        <i class="fa-solid fa-chevron-left"></i>
+                    </button>
+                    <div class="text-center flex-1 space-y-2">
+                        <div class="flex items-center justify-center gap-2">
+                            <span id="sc-hole-num" class="text-3xl sm:text-4xl font-black text-[#064e3b] leading-none">หลุม 1</span>
+                            <span id="sc-hole-side" class="text-xs font-bold bg-emerald-100 text-[#064e3b] px-2.5 py-1 rounded-lg">OUT</span>
+                        </div>
+                        <div class="flex items-center justify-center gap-2 flex-wrap">
+                            <div class="inline-flex items-center gap-1.5 bg-slate-100 border border-slate-200 rounded-xl px-2 py-1">
+                                <span class="text-xs font-bold text-slate-600 pl-1">Par</span>
+                                <button onclick="adjustHolePar(-1)" class="w-7 h-7 rounded-lg bg-white border border-slate-200 font-bold text-slate-700 tap-active">-</button>
+                                <span id="sc-hole-par" class="text-2xl font-black text-slate-900 min-w-[26px] text-center">4</span>
+                                <button onclick="adjustHolePar(1)" class="w-7 h-7 rounded-lg bg-white border border-slate-200 font-bold text-slate-700 tap-active">+</button>
+                            </div>
+                            <span id="sc-hole-hc" class="text-sm font-bold bg-amber-100 text-amber-900 border border-amber-300 px-3 py-1.5 rounded-xl">HC 15</span>
+                        </div>
+                        <div id="sc-hole-yards" class="flex items-center justify-center gap-2 text-sm font-bold flex-wrap"></div>
+                    </div>
+                    <button onclick="changeHole(1)" class="w-12 h-12 rounded-xl bg-slate-100 hover:bg-slate-200 border border-slate-200 text-slate-700 flex items-center justify-center text-lg shrink-0 tap-active">
+                        <i class="fa-solid fa-chevron-right"></i>
+                    </button>
+                </div>
+
+                <!-- Quick Hole Jump Strip -->
+                <div id="sc-hole-strip" class="flex gap-1.5 overflow-x-auto no-scrollbar mt-3 pt-3 border-t border-slate-100"></div>
+            </div>
+
+            <!-- Player Scoring Cards -->
+            <div id="sc-players-container" class="space-y-3"></div>
+
+            <!-- Bottom Prev / Next Hole Buttons -->
+            <div class="grid grid-cols-2 gap-3 pt-1">
+                <button onclick="changeHole(-1)" class="bg-white hover:bg-slate-50 border border-slate-300 text-slate-800 font-bold py-3.5 rounded-2xl shadow-sm tap-active transition text-sm">
+                    <i class="fa-solid fa-arrow-left mr-1.5"></i> หลุมก่อนหน้า
+                </button>
+                <button onclick="changeHole(1)" class="bg-[#064e3b] hover:bg-emerald-800 text-white font-bold py-3.5 rounded-2xl shadow-sm tap-active transition text-sm">
+                    หลุมถัดไป <i class="fa-solid fa-arrow-right ml-1.5"></i>
+                </button>
+            </div>
+        </section>
+
+        <!-- ========== TAB 3: AWARDS & POSTER ========== -->
+        <section id="view-awards" class="hidden space-y-4">
+            <div class="bg-white rounded-2xl shadow-sm border border-slate-200 p-4 space-y-3 text-center">
+                <div>
+                    <h2 class="text-base font-bold text-[#064e3b]"><i class="fa-solid fa-image text-amber-500 mr-1.5"></i> โปสเตอร์สรุปผลส่งเข้า LINE</h2>
+                    <p class="text-xs text-slate-500 mt-0.5">เลือกดูแบบสกอร์รวมทีม หรือแตะรูปผู้เล่นเพื่อสร้างโปสเตอร์เดี่ยวสไตล์ LPGA</p>
+                </div>
+
+                <!-- Team vs Individual Selector -->
+                <div id="poster-mode-selector" class="flex items-center justify-center gap-2 flex-wrap"></div>
+
+                <!-- Upload Best Action Photo (Individual mode only) -->
+                <div id="poster-photo-bar" class="hidden items-center justify-center gap-2 flex-wrap pt-1">
+                    <label class="cursor-pointer bg-amber-50 hover:bg-amber-100 border border-amber-300 text-amber-900 text-xs font-bold px-3.5 py-2 rounded-xl tap-active transition inline-flex items-center gap-1.5">
+                        <i class="fa-solid fa-camera"></i> เลือกรูปเด็ดประจำวัน
+                        <input type="file" accept="image/*" class="hidden" onchange="uploadPlayerPosterPhoto(this)">
+                    </label>
+                    <button id="poster-clear-photo-btn" onclick="clearPlayerPosterPhoto()" class="hidden bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-bold px-3 py-2 rounded-xl tap-active transition">
+                        ใช้รูปโปรไฟล์เดิม
+                    </button>
+                </div>
+
+                <!-- Poster Size Selector -->
+                <div class="flex items-center justify-center gap-2 flex-wrap pt-1">
+                    <button id="psize-45" onclick="selectPosterSize('4:5')" class="px-3 py-1.5 rounded-lg text-[11px] font-bold border transition tap-active bg-[#064e3b] text-white border-[#064e3b] shadow-sm">4:5 (1080×1350)</button>
+                    <button id="psize-11" onclick="selectPosterSize('1:1')" class="px-3 py-1.5 rounded-lg text-[11px] font-bold border transition tap-active bg-white text-slate-600 border-slate-200 hover:bg-slate-50">1:1 (1080×1080)</button>
+                    <button id="psize-916" onclick="selectPosterSize('9:16')" class="px-3 py-1.5 rounded-lg text-[11px] font-bold border transition tap-active bg-white text-slate-600 border-slate-200 hover:bg-slate-50">9:16 Story (1080×1920)</button>
+                </div>
+
+                <!-- Canvas Preview -->
+                <div class="bg-slate-100 rounded-2xl p-2 sm:p-4 flex justify-center">
+                    <canvas id="posterCanvas" width="1080" height="1350" class="w-full max-w-[380px] h-auto rounded-xl shadow-lg bg-[#022c22]"></canvas>
+                </div>
+
+                <!-- Action Buttons -->
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5 pt-1">
+                    <button id="btn-download-poster" onclick="downloadPoster()" class="bg-[#064e3b] hover:bg-emerald-800 text-white font-bold text-sm py-3 rounded-xl shadow-sm tap-active transition inline-flex items-center justify-center gap-2">
+                        <i class="fa-solid fa-download"></i><span>ดาวน์โหลดโปสเตอร์รวมทีม PNG</span>
+                    </button>
+                    <button onclick="sharePoster()" class="bg-[#06c755] hover:bg-green-600 text-white font-bold text-sm py-3 rounded-xl shadow-sm tap-active transition inline-flex items-center justify-center gap-2">
+                        <i class="fa-brands fa-line text-lg"></i><span>แชร์ส่งเข้า LINE</span>
+                    </button>
+                </div>
+            </div>
+        </section>
+
+        <!-- ========== TAB 4: SETTINGS ========== -->
+        <section id="view-settings" class="hidden space-y-4">
+            <!-- Game Format -->
+            <div class="bg-white rounded-2xl shadow-sm border border-slate-200 p-4 space-y-3">
+                <h2 class="text-sm font-bold text-[#064e3b] flex items-center gap-2">
+                    <i class="fa-solid fa-sliders"></i> รูปแบบการแข่งขัน (Game Format)
+                </h2>
+                <div id="set-format-grid" class="grid grid-cols-1 sm:grid-cols-2 gap-2.5"></div>
+            </div>
+
+            <!-- Event & Team Names -->
+            <div class="bg-white rounded-2xl shadow-sm border border-slate-200 p-4 space-y-3">
+                <h2 class="text-sm font-bold text-[#064e3b] flex items-center gap-2">
+                    <i class="fa-solid fa-flag-checkered"></i> ข้อมูลรายการ & ชื่อทีม
+                </h2>
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+                    <div>
+                        <label class="text-[11px] font-bold text-slate-500">ชื่อรายการ</label>
+                        <input id="set-title" type="text" onchange="updateEventMeta()" class="w-full mt-1 px-3 py-2 border border-slate-200 rounded-xl text-sm font-bold">
+                    </div>
+                    <div>
+                        <label class="text-[11px] font-bold text-slate-500">วันที่ / สนาม</label>
+                        <input id="set-subtitle" type="text" onchange="updateEventMeta()" class="w-full mt-1 px-3 py-2 border border-slate-200 rounded-xl text-sm font-bold">
+                    </div>
+                    <div>
+                        <label class="text-[11px] font-bold text-blue-800">ชื่อทีม 1 (สีน้ำเงิน)</label>
+                        <input id="set-t1-name" type="text" onchange="updateEventMeta()" class="w-full mt-1 px-3 py-2 border border-blue-200 bg-blue-50/40 rounded-xl text-sm font-bold">
+                    </div>
+                    <div>
+                        <label class="text-[11px] font-bold text-red-800">ชื่อทีม 2 (สีแดง)</label>
+                        <input id="set-t2-name" type="text" onchange="updateEventMeta()" class="w-full mt-1 px-3 py-2 border border-red-200 bg-red-50/40 rounded-xl text-sm font-bold">
+                    </div>
+                </div>
+            </div>
+
+            <!-- Players Management -->
+            <div class="bg-white rounded-2xl shadow-sm border border-slate-200 p-4 space-y-3">
+                <div class="flex items-center justify-between">
+                    <h2 class="text-sm font-bold text-[#064e3b] flex items-center gap-2">
+                        <i class="fa-solid fa-users"></i> จัดการผู้เล่น & ย้ายทีม
+                    </h2>
+                    <button onclick="addPlayer()" class="bg-[#064e3b] hover:bg-emerald-800 text-white text-xs font-bold px-3 py-1.5 rounded-xl tap-active transition">
+                        <i class="fa-solid fa-plus mr-1"></i> เพิ่มผู้เล่น
+                    </button>
+                </div>
+                <div id="set-players-list" class="space-y-2.5"></div>
+            </div>
+
+            <!-- Danger Zone -->
+            <div class="bg-white rounded-2xl shadow-sm border border-red-200 p-4 flex flex-col sm:flex-row items-center justify-between gap-3">
+                <div>
+                    <h3 class="text-sm font-bold text-red-700">ล้างสกอร์เริ่มรอบใหม่</h3>
+                    <p class="text-xs text-slate-500">ลบเฉพาะตัวเลขคะแนนทั้งหมด (เก็บรายชื่อผู้เล่นและรูปภาพไว้)</p>
+                </div>
+                <button onclick="openConfirmReset()" class="bg-red-50 hover:bg-red-100 border border-red-200 text-red-700 font-bold text-xs px-4 py-2.5 rounded-xl tap-active transition whitespace-nowrap">
+                    <i class="fa-solid fa-trash-can mr-1"></i> ล้างสกอร์ทั้งหมด
+                </button>
+            </div>
+        </section>
+    </main>
+
+    <!-- Custom Toast Notification (No alert) -->
+    <div id="toast" class="fixed bottom-5 left-1/2 -translate-x-1/2 bg-slate-900 text-white text-xs sm:text-sm font-bold px-4 py-2.5 rounded-full shadow-xl opacity-0 pointer-events-none transition-all duration-300 z-50 whitespace-nowrap"></div>
+
+    <!-- Custom Confirm Modal (No confirm) -->
+    <div id="confirm-modal" class="fixed inset-0 bg-black/50 backdrop-blur-xs hidden items-center justify-center z-50 p-4">
+        <div class="bg-white rounded-2xl max-w-sm w-full p-5 shadow-2xl space-y-4">
+            <h3 class="text-base font-bold text-slate-900">ยืนยันล้างสกอร์ทั้งหมด?</h3>
+            <p class="text-xs text-slate-600">คะแนนทั้ง 18 หลุมของทุกคนจะถูกลบออก แต่รายชื่อผู้เล่นและรูปภาพจะยังอยู่ครบครับ</p>
+            <div class="grid grid-cols-2 gap-2.5">
+                <button onclick="closeConfirmReset()" class="bg-slate-100 hover:bg-slate-200 text-slate-700 font-bold py-2.5 rounded-xl text-sm">ยกเลิก</button>
+                <button onclick="confirmResetScores()" class="bg-red-600 hover:bg-red-700 text-white font-bold py-2.5 rounded-xl text-sm">ล้างสกอร์</button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        const STORAGE_KEY = 'muang_ake_golf_battle_v4';
+
+        // Exact Muang Ake Course Data from paper scorecard (Par 72, M=White 6,144y, L=Red 5,386y)
+        const DEFAULT_HOLES = [
+            { hole: 1,  par: 4, hc: 15, white: 332, red: 300 },
+            { hole: 2,  par: 4, hc: 1,  white: 404, red: 320 },
+            { hole: 3,  par: 5, hc: 10, white: 468, red: 420 },
+            { hole: 4,  par: 4, hc: 2,  white: 400, red: 360 },
+            { hole: 5,  par: 5, hc: 7,  white: 472, red: 435 },
+            { hole: 6,  par: 3, hc: 14, white: 160, red: 142 },
+            { hole: 7,  par: 4, hc: 8,  white: 360, red: 314 },
+            { hole: 8,  par: 3, hc: 4,  white: 190, red: 163 },
+            { hole: 9,  par: 4, hc: 11, white: 355, red: 310 },
+            { hole: 10, par: 4, hc: 5,  white: 351, red: 314 },
+            { hole: 11, par: 5, hc: 3,  white: 512, red: 455 },
+            { hole: 12, par: 3, hc: 13, white: 170, red: 122 },
+            { hole: 13, par: 4, hc: 12, white: 345, red: 306 },
+            { hole: 14, par: 4, hc: 17, white: 348, red: 329 },
+            { hole: 15, par: 5, hc: 6,  white: 516, red: 438 },
+            { hole: 16, par: 4, hc: 18, white: 294, red: 270 },
+            { hole: 17, par: 3, hc: 16, white: 120, red: 110 },
+            { hole: 18, par: 4, hc: 9,  white: 347, red: 300 },
+        ];
+
+        const GAME_MODES = [
+            { id: 'scramble_combined', name: 'Scramble แยกพัตต์', desc: 'บวกสกอร์รวมของทุกคนในทีม (Combined)' },
+            { id: 'stroke',            name: 'Stroke Play (ของใครของมัน)', desc: 'นับสกอร์เดี่ยวและเฉลี่ยเทียบทีม' },
+            { id: 'best_ball',         name: 'Best Ball (ลูกดีสุด)', desc: 'นับสกอร์ที่ดีที่สุดของทีมในแต่ละหลุม' },
+            { id: 'average',           name: 'Team Average', desc: 'หาค่าเฉลี่ยสกอร์ของแต่ละทีม' },
+        ];
+
+        const DEFAULT_STATE = {
+            title: 'Muang Ake Golf Battle',
+            subtitle: '30 ธ.ค. 2026 • สนามกอล์ฟเมืองเอก (Muang Ake)',
+            mode: 'scramble_combined',
+            teamNames: { 1: 'ทีม 1', 2: 'ทีม 2' },
+            holes: JSON.parse(JSON.stringify(DEFAULT_HOLES)),
+            players: [
+                { id: 'p1', name: 'บริ๊ก', team: 1, gender: 'M', hc: 18, avatar: null, posterPhoto: null, scores: Array(18).fill(null) },
+                { id: 'p2', name: 'แฟ้บ',  team: 1, gender: 'F', hc: 24, avatar: null, posterPhoto: null, scores: Array(18).fill(null) },
+                { id: 'p3', name: 'มาร์ค', team: 2, gender: 'M', hc: 18, avatar: null, posterPhoto: null, scores: Array(18).fill(null) },
+                { id: 'p4', name: 'ฟิล์ม', team: 2, gender: 'M', hc: 20, avatar: null, posterPhoto: null, scores: Array(18).fill(null) },
+            ],
+        };
+
+        let state = loadState();
+        let activeTab = 'leaderboard';
+        let activeHole = 0; // 0..17
+        let activeFilter = 'all';
+        let focusedPlayerId = null;
+        let activePosterMode = 'team'; // 'team' or player.id
+        let activePosterSize = '4:5';  // '4:5' | '1:1' | '9:16'
+
+        const POSTER_SIZES = {
+            '4:5':  { w: 1080, h: 1350, label: '4:5' },
+            '1:1':  { w: 1080, h: 1080, label: '1:1' },
+            '9:16': { w: 1080, h: 1920, label: '9:16' },
+        };
+
+        function loadState() {
+            try {
+                const raw = localStorage.getItem(STORAGE_KEY);
+                if (raw) {
+                    const parsed = JSON.parse(raw);
+                    if (parsed && Array.isArray(parsed.players) && Array.isArray(parsed.holes)) {
+                        return parsed;
+                    }
+                }
+            } catch (e) {}
+            return JSON.parse(JSON.stringify(DEFAULT_STATE));
+        }
+
+        function saveState() {
+            try {
+                localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+            } catch (e) {
+                showToast('พื้นที่จัดเก็บเต็ม ลองใช้รูปขนาดเล็กลง');
+            }
+        }
+
+        function showToast(msg) {
+            const el = document.getElementById('toast');
+            el.textContent = msg;
+            el.classList.remove('opacity-0', 'pointer-events-none');
+            clearTimeout(window._toastTimer);
+            window._toastTimer = setTimeout(() => el.classList.add('opacity-0', 'pointer-events-none'), 2200);
+        }
+
+        function getModeObj() {
+            return GAME_MODES.find(m => m.id === state.mode) || GAME_MODES[0];
+        }
+
+        function getPlayerStats(p) {
+            let played = 0, gross = 0, stableford = 0, parPlayed = 0;
+            for (let i = 0; i < 18; i++) {
+                const sc = p.scores[i];
+                if (sc !== null && sc !== undefined) {
+                    const h = state.holes[i];
+                    played++;
+                    gross += sc;
+                    parPlayed += h.par;
+                    // Handicap strokes received on this hole
+                    const base = Math.floor(p.hc / 18);
+                    const rem = p.hc % 18;
+                    const recv = base + (h.hc <= rem ? 1 : 0);
+                    const netHole = sc - recv;
+                    const diff = h.par - netHole;
+                    stableford += Math.max(0, diff + 2);
+                }
+            }
+            const net = played > 0 ? gross - Math.round((p.hc / 18) * played) : null;
+            return { played, gross: played > 0 ? gross : null, net, stableford, parPlayed };
+        }
+
+        function getTeamHoleScore(teamNum, holeIdx) {
+            const members = state.players.filter(p => p.team === teamNum);
+            const vals = members.map(p => p.scores[holeIdx]).filter(v => v !== null && v !== undefined);
+            if (vals.length === 0) return null;
+            if (state.mode === 'best_ball') return Math.min(...vals);
+            if (state.mode === 'average' || state.mode === 'stroke') {
+                return vals.reduce((a, b) => a + b, 0) / vals.length;
+            }
+            // scramble_combined
+            return vals.reduce((a, b) => a + b, 0);
+        }
+
+        function getTeamTotals(teamNum) {
+            let total = 0, holesPlayed = 0;
+            for (let i = 0; i < 18; i++) {
+                const s = getTeamHoleScore(teamNum, i);
+                if (s !== null) {
+                    total += s;
+                    holesPlayed++;
+                }
+            }
+            return {
+                total: holesPlayed > 0 ? (Number.isInteger(total) ? total : Number(total.toFixed(1))) : null,
+                holesPlayed
+            };
+        }
+
+        function nextUnplayedHole() {
+            for (let i = 0; i < 18; i++) {
+                if (state.players.some(p => p.scores[i] === null)) return i;
+            }
+            return 0;
+        }
+
+        function switchTab(tab) {
+            activeTab = tab;
+            ['leaderboard', 'scoring', 'awards', 'settings'].forEach(t => {
+                document.getElementById(`view-${t}`).classList.toggle('hidden', t !== tab);
+                const btn = document.getElementById(`tab-${t}`);
+                if (t === tab) {
+                    btn.className = 'py-2.5 text-xs sm:text-sm font-bold flex items-center justify-center gap-1.5 border-b-[3px] border-[#064e3b] text-[#064e3b] transition';
+                } else {
+                    btn.className = 'py-2.5 text-xs sm:text-sm font-bold flex items-center justify-center gap-1.5 border-b-[3px] border-transparent text-slate-500 hover:text-slate-800 transition';
+                }
+            });
+            renderAll();
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        function openScoringHole(idx) {
+            activeHole = Math.max(0, Math.min(17, idx));
+            focusedPlayerId = null;
+            switchTab('scoring');
+        }
+
+        function openPlayerScoring(playerId) {
+            focusedPlayerId = playerId;
+            switchTab('scoring');
+        }
+
+        function clearPlayerFocus() {
+            focusedPlayerId = null;
+            renderScoringView();
+        }
+
+        function changeHole(delta) {
+            activeHole = (activeHole + delta + 18) % 18;
+            renderScoringView();
+        }
+
+        function adjustHolePar(delta) {
+            const h = state.holes[activeHole];
+            h.par = Math.max(3, Math.min(6, h.par + delta));
+            saveState();
+            renderScoringView();
+            renderLeaderboard();
+        }
+
+        function setPlayerScore(playerId, score) {
+            const p = state.players.find(x => x.id === playerId);
+            if (!p) return;
+            p.scores[activeHole] = score < 1 ? null : Math.min(20, score);
+            saveState();
+            renderScoringView();
+            renderLeaderboard();
+        }
+
+        function adjustPlayerScore(playerId, delta) {
+            const p = state.players.find(x => x.id === playerId);
+            if (!p) return;
+            const cur = p.scores[activeHole];
+            if (cur === null) {
+                p.scores[activeHole] = Math.max(1, state.holes[activeHole].par + (delta > 0 ? 0 : -1));
+            } else {
+                const next = cur + delta;
+                p.scores[activeHole] = next < 1 ? null : Math.min(20, next);
+            }
+            saveState();
+            renderScoringView();
+            renderLeaderboard();
+        }
+
+        function renderHeader() {
+            document.getElementById('hdr-title').textContent = state.title;
+            document.getElementById('hdr-subtitle').textContent = state.subtitle;
+            const m = getModeObj();
+            document.getElementById('hdr-mode-badge').textContent = m.name;
+            document.getElementById('tb-mode-label').textContent = m.name;
+        }
+
+        function renderAvatarHtml(p, sizeClass = 'w-24 h-28 sm:w-28 sm:h-32', roundedClass = 'rounded-xl') {
+            if (p.avatar) {
+                return `<img src="${p.avatar}" alt="${p.name}" class="${sizeClass} object-contain object-bottom">`;
+            }
+            const initials = p.name.slice(0, 2);
+            const bg = p.team === 1 ? 'bg-blue-800/80 border-blue-300/40' : 'bg-red-800/80 border-red-300/40';
+            return `<div class="${sizeClass} ${roundedClass} ${bg} border flex items-center justify-center text-white font-bold text-2xl">${initials}</div>`;
+        }
+
+        function renderLeaderboard() {
+            const t1Name = state.teamNames[1] || 'ทีม 1';
+            const t2Name = state.teamNames[2] || 'ทีม 2';
+            document.getElementById('tb-t1-name').textContent = t1Name;
+            document.getElementById('tb-t2-name').textContent = t2Name;
+
+            const renderTeamPlayers = (teamNum) => {
+                const members = state.players.filter(p => p.team === teamNum);
+                return members.map(p => `
+                    <button onclick="openPlayerScoring('${p.id}')" class="group flex flex-col items-center gap-1.5 tap-active transition">
+                        <div class="relative transition-transform group-hover:scale-105">
+                            ${renderAvatarHtml(p, 'w-28 h-32 sm:w-36 sm:h-40', 'rounded-xl')}
+                        </div>
+                        <span class="text-sm sm:text-base font-bold text-white leading-tight drop-shadow">${p.name}</span>
+                    </button>
+                `).join('');
+            };
+
+            document.getElementById('tb-t1-players').innerHTML = renderTeamPlayers(1);
+            document.getElementById('tb-t2-players').innerHTML = renderTeamPlayers(2);
+
+            const t1 = getTeamTotals(1);
+            const t2 = getTeamTotals(2);
+            document.getElementById('tb-t1-score').textContent = t1.total !== null ? t1.total : '-';
+            document.getElementById('tb-t2-score').textContent = t2.total !== null ? t2.total : '-';
+            document.getElementById('tb-t1-sub').textContent = `${state.players.filter(p=>p.team===1).length} คน • ${t1.holesPlayed}/18 หลุม`;
+            document.getElementById('tb-t2-sub').textContent = `${state.players.filter(p=>p.team===2).length} คน • ${t2.holesPlayed}/18 หลุม`;
+
+            const statusEl = document.getElementById('tb-status');
+            if (t1.total === null || t2.total === null) {
+                statusEl.textContent = 'รอผล';
+                statusEl.className = 'text-xs font-bold bg-slate-200 text-slate-700 px-2.5 py-0.5 rounded-full';
+            } else if (t1.total < t2.total) {
+                const diff = Number((t2.total - t1.total).toFixed(1));
+                statusEl.textContent = `${t1Name} นำ ${diff} สโตรก`;
+                statusEl.className = 'text-xs font-bold bg-[#00337c] text-white px-2.5 py-0.5 rounded-full';
+            } else if (t2.total < t1.total) {
+                const diff = Number((t1.total - t2.total).toFixed(1));
+                statusEl.textContent = `${t2Name} นำ ${diff} สโตรก`;
+                statusEl.className = 'text-xs font-bold bg-[#991b1b] text-white px-2.5 py-0.5 rounded-full';
+            } else {
+                statusEl.textContent = 'เสมอกัน (All Square)';
+                statusEl.className = 'text-xs font-bold bg-amber-400 text-slate-900 px-2.5 py-0.5 rounded-full';
+            }
+
+            // Hole-by-hole result dots 1-18
+            const dotsHtml = [];
+            let t1Wins = 0, t2Wins = 0;
+            for (let i = 0; i < 18; i++) {
+                const s1 = getTeamHoleScore(1, i);
+                const s2 = getTeamHoleScore(2, i);
+                let cls = 'bg-slate-200 text-slate-500';
+                if (s1 !== null && s2 !== null) {
+                    if (s1 < s2) { cls = 'bg-[#00337c] text-white'; t1Wins++; }
+                    else if (s2 < s1) { cls = 'bg-[#991b1b] text-white'; t2Wins++; }
+                    else cls = 'bg-slate-400 text-white';
+                }
+                dotsHtml.push(`<button onclick="openScoringHole(${i})" class="w-5 h-5 sm:w-6 sm:h-6 rounded-full text-[9px] sm:text-[10px] font-bold flex items-center justify-center ${cls} tap-active">${i + 1}</button>`);
+            }
+            document.getElementById('tb-hole-dots').innerHTML = dotsHtml.join('');
+
+            // Update Team Battle Progress Bar (Blue vs Red)
+            let p1 = 50;
+            if (t1Wins + t2Wins > 0) {
+                p1 = Math.round((t1Wins / (t1Wins + t2Wins)) * 100);
+            } else if (t1.total !== null && t2.total !== null && (t1.total + t2.total) > 0) {
+                p1 = Math.round((t2.total / (t1.total + t2.total)) * 100);
+            }
+            const bar1 = document.getElementById('tb-bar-t1');
+            const bar2 = document.getElementById('tb-bar-t2');
+            if (bar1 && bar2) {
+                bar1.style.width = `${p1}%`;
+                bar2.style.width = `${100 - p1}%`;
+            }
+
+            // Next Hole Banner
+            const nhIdx = nextUnplayedHole();
+            const nh = state.holes[nhIdx];
+            document.getElementById('nh-num').textContent = nh.hole;
+            document.getElementById('nh-title').textContent = `หลุม ${nh.hole} • ${nhIdx < 9 ? 'OUT' : 'IN'}`;
+            document.getElementById('nh-detail').textContent = `Par ${nh.par} (HC ${nh.hc}) • ขาว ${nh.white}y • แดง ${nh.red}y`;
+
+            // Course Scorecard Strip
+            const totalPar = state.holes.reduce((a, b) => a + b.par, 0);
+            const totalWhite = state.holes.reduce((a, b) => a + b.white, 0);
+            document.getElementById('course-par-total').textContent = `รวม Par ${totalPar} • ขาว ${totalWhite.toLocaleString()}y`;
+
+            document.getElementById('lb-hole-strip').innerHTML = state.holes.map((h, i) => {
+                const isNext = i === nhIdx;
+                return `
+                    <button onclick="openScoringHole(${i})" class="min-w-[60px] rounded-xl p-2 border text-center shrink-0 tap-active transition ${isNext ? 'bg-amber-50 border-amber-400 ring-1 ring-amber-400' : 'bg-slate-50 border-slate-200 hover:bg-slate-100'}">
+                        <div class="text-[11px] font-bold ${isNext ? 'text-amber-700' : 'text-slate-500'}">H${h.hole}</div>
+                        <div class="text-sm font-bold text-[#064e3b]">P${h.par}</div>
+                        <div class="text-[10px] text-slate-600">ข ${h.white}</div>
+                        <div class="text-[10px] text-red-500">ด ${h.red}</div>
+                        <div class="text-[9px] font-bold text-amber-800 bg-amber-100 rounded px-1 mt-0.5">HC ${h.hc}</div>
+                    </button>
+                `;
+            }).join('');
+
+            // Filter Pills
+            const pills = [
+                { id: 'all', label: 'ทั้งหมด' },
+                { id: 't1', label: `${t1Name} (${state.players.filter(p => p.team === 1).length})` },
+                { id: 't2', label: `${t2Name} (${state.players.filter(p => p.team === 2).length})` },
+                { id: 'M', label: '♂ ชาย' },
+                { id: 'F', label: '♀ หญิง' },
+            ];
+            document.getElementById('filter-pills').innerHTML = pills.map(p => `
+                <button onclick="activeFilter='${p.id}'; renderLeaderboard();" class="px-3.5 py-1.5 rounded-full text-xs font-bold whitespace-nowrap border transition tap-active ${activeFilter === p.id ? 'bg-[#064e3b] text-white border-[#064e3b]' : 'bg-white text-slate-600 border-slate-200 hover:bg-slate-50'}">
+                    ${p.label}
+                </button>
+            `).join('');
+
+            // Individual Leaderboard Table
+            let list = state.players.map(p => ({ p, st: getPlayerStats(p) }));
+            if (activeFilter === 't1') list = list.filter(x => x.p.team === 1);
+            if (activeFilter === 't2') list = list.filter(x => x.p.team === 2);
+            if (activeFilter === 'M') list = list.filter(x => x.p.gender === 'M');
+            if (activeFilter === 'F') list = list.filter(x => x.p.gender === 'F');
+
+            list.sort((a, b) => {
+                if (a.st.gross === null && b.st.gross === null) return 0;
+                if (a.st.gross === null) return 1;
+                if (b.st.gross === null) return -1;
+                return (a.st.net ?? a.st.gross) - (b.st.net ?? b.st.gross);
+            });
+
+            document.getElementById('leaderboard-tbody').innerHTML = list.map((item, idx) => {
+                const { p, st } = item;
+                const badgeColor = p.team === 1 ? 'bg-[#00337c]' : 'bg-[#991b1b]';
+                const genderIcon = p.gender === 'F' ? '<span class="text-pink-500">♀</span>' : '<span class="text-sky-600">♂</span>';
+                const avatarMini = p.avatar
+                    ? `<img src="${p.avatar}" class="w-9 h-9 rounded-full object-cover object-top border border-slate-200">`
+                    : `<div class="w-9 h-9 rounded-full ${badgeColor} text-white flex items-center justify-center text-xs font-bold">${p.name.slice(0,2)}</div>`;
+                return `
+                    <tr onclick="openPlayerScoring('${p.id}')" class="hover:bg-slate-50 cursor-pointer transition">
+                        <td class="py-2.5 px-3 text-center font-bold text-slate-500">${st.played > 0 ? idx + 1 : '-'}</td>
+                        <td class="py-2.5 px-2">
+                            <div class="flex items-center gap-2.5">
+                                <div class="relative shrink-0">
+                                    ${avatarMini}
+                                    <span class="absolute -bottom-0.5 -right-0.5 w-3.5 h-3.5 rounded-full ${badgeColor} text-white text-[8px] font-bold flex items-center justify-center ring-1 ring-white">${p.team}</span>
+                                </div>
+                                <div class="min-w-0">
+                                    <div class="font-bold text-slate-800 truncate">${p.name} ${genderIcon}</div>
+                                    <div class="text-[11px] text-slate-400 truncate">${state.teamNames[p.team]}</div>
+                                </div>
+                            </div>
+                        </td>
+                        <td class="py-2.5 px-2 text-center text-slate-600 font-semibold">${st.played}</td>
+                        <td class="py-2.5 px-2 text-center font-bold text-slate-900">${st.gross ?? '-'}</td>
+                        <td class="py-2.5 px-2 text-center text-slate-500">${p.hc}</td>
+                        <td class="py-2.5 px-2 text-center font-bold text-[#064e3b]">${st.net ?? '-'}</td>
+                        <td class="py-2.5 px-3 text-center font-bold text-amber-600">${st.played > 0 ? st.stableford : '-'}</td>
+                    </tr>
+                `;
+            }).join('');
+        }
+
+        function renderScoringView() {
+            const h = state.holes[activeHole];
+            document.getElementById('sc-hole-num').textContent = `หลุม ${h.hole}`;
+            document.getElementById('sc-hole-side').textContent = activeHole < 9 ? 'OUT' : 'IN';
+            document.getElementById('sc-hole-par').textContent = h.par;
+            document.getElementById('sc-hole-hc').textContent = `HC ${h.hc}`;
+            document.getElementById('sc-hole-yards').innerHTML = `
+                <span class="px-3 py-1 rounded-xl bg-slate-100 border border-slate-300 text-slate-800">ขาว ${h.white}y</span>
+                <span class="px-3 py-1 rounded-xl bg-red-50 border border-red-200 text-red-700">แดง ${h.red}y</span>
+            `;
+
+            // Focus bar
+            const focusBar = document.getElementById('sc-focus-bar');
+            if (focusedPlayerId) {
+                const fp = state.players.find(p => p.id === focusedPlayerId);
+                if (fp) {
+                    focusBar.classList.remove('hidden');
+                    focusBar.classList.add('flex');
+                    document.getElementById('sc-focus-name').textContent = `โฟกัส: ${fp.name}`;
+                }
+            } else {
+                focusBar.classList.add('hidden');
+                focusBar.classList.remove('flex');
+            }
+
+            // Quick jump strip
+            document.getElementById('sc-hole-strip').innerHTML = state.holes.map((hh, i) => `
+                <button onclick="activeHole=${i}; renderScoringView();" class="min-w-[38px] h-9 rounded-lg text-xs font-bold border transition tap-active shrink-0 ${i === activeHole ? 'bg-[#064e3b] text-white border-[#064e3b]' : 'bg-slate-50 text-slate-600 border-slate-200'}">
+                    ${hh.hole}
+                </button>
+            `).join('');
+
+            const playersToShow = focusedPlayerId
+                ? state.players.filter(p => p.id === focusedPlayerId)
+                : state.players;
+
+            document.getElementById('sc-players-container').innerHTML = playersToShow.map(p => {
+                const sc = p.scores[activeHole];
+                const st = getPlayerStats(p);
+                const teamBorder = p.team === 1 ? 'border-blue-200' : 'border-red-200';
+                const teamBadge = p.team === 1 ? 'bg-[#00337c]' : 'bg-[#991b1b]';
+                const shortcuts = [
+                    { label: 'Eagle',  val: Math.max(1, h.par - 2), cls: 'bg-amber-50 border-amber-300 text-amber-800' },
+                    { label: 'Birdie', val: Math.max(1, h.par - 1), cls: 'bg-sky-50 border-sky-300 text-sky-800' },
+                    { label: 'Par',    val: h.par,                  cls: 'bg-emerald-50 border-emerald-300 text-emerald-800' },
+                    { label: 'Bogey',  val: h.par + 1,              cls: 'bg-orange-50 border-orange-300 text-orange-800' },
+                    { label: '+2',     val: h.par + 2,              cls: 'bg-rose-50 border-rose-300 text-rose-800' },
+                    { label: '+3',     val: h.par + 3,              cls: 'bg-red-50 border-red-300 text-red-800' },
+                ];
+
+                const photoHtml = p.avatar
+                    ? `<img src="${p.avatar}" class="w-16 h-20 sm:w-20 sm:h-24 rounded-xl object-cover object-top border border-slate-200 shadow-sm shrink-0">`
+                    : `<div class="w-16 h-20 sm:w-20 sm:h-24 rounded-xl ${teamBadge} text-white flex flex-col items-center justify-center font-bold text-xl shrink-0">${p.name.slice(0,2)}</div>`;
+
+                return `
+                    <div class="bg-white rounded-2xl shadow-sm border-2 ${teamBorder} p-3 sm:p-4 flex flex-col sm:flex-row gap-3 sm:items-center">
+                        <!-- Left: Large Photo + Name -->
+                        <div class="flex items-center gap-3 sm:w-48 shrink-0">
+                            ${photoHtml}
+                            <div class="min-w-0">
+                                <span class="inline-block text-[10px] font-bold text-white ${teamBadge} px-2 py-0.5 rounded-full mb-1">${state.teamNames[p.team]}</span>
+                                <div class="text-lg font-bold text-slate-900 leading-tight truncate">${p.name}</div>
+                                <div class="text-xs text-slate-500 mt-0.5">HC ${p.hc} • รวม ${st.gross ?? '-'}</div>
+                            </div>
+                        </div>
+
+                        <!-- Right: Score +/- & Shortcuts (Never overlaps photo) -->
+                        <div class="flex-1 space-y-2.5">
+                            <div class="flex items-center justify-between sm:justify-end gap-3">
+                                <span class="text-xs font-bold ${sc !== null ? 'text-[#064e3b]' : 'text-slate-400'}">
+                                    ${sc !== null ? `บันทึกแล้ว (${sc === h.par ? 'Par' : sc < h.par ? sc - h.par : '+' + (sc - h.par)})` : 'ยังไม่ลงสกอร์'}
+                                </span>
+                                <div class="inline-flex items-center bg-slate-100 rounded-xl p-1 gap-1 border border-slate-200">
+                                    <button onclick="adjustPlayerScore('${p.id}', -1)" class="w-10 h-10 rounded-lg bg-white border border-slate-200 font-bold text-lg text-slate-800 tap-active">-</button>
+                                    <span class="min-w-[44px] text-center text-2xl font-bold text-[#064e3b]">${sc ?? '-'}</span>
+                                    <button onclick="adjustPlayerScore('${p.id}', 1)" class="w-10 h-10 rounded-lg bg-white border border-slate-200 font-bold text-lg text-slate-800 tap-active">+</button>
+                                </div>
+                            </div>
+                            <div class="grid grid-cols-3 sm:grid-cols-6 gap-1.5">
+                                ${shortcuts.map(s => `
+                                    <button onclick="setPlayerScore('${p.id}', ${s.val})" class="py-1.5 px-1 rounded-xl border text-center transition tap-active ${sc === s.val ? 'ring-2 ring-[#064e3b] ' : ''}${s.cls}">
+                                        <div class="text-[10px] font-bold leading-tight">${s.label}</div>
+                                        <div class="text-sm font-bold leading-tight">${s.val}</div>
+                                    </button>
+                                `).join('')}
+                            </div>
+                        </div>
+                    </div>
+                `;
+            }).join('');
+        }
+
+        // ==================== TAB 3: POSTER ====================
+        function renderAwardsView() {
+            const sel = document.getElementById('poster-mode-selector');
+            const teamBtn = `
+                <button onclick="selectPosterMode('team')" class="px-3.5 py-2 rounded-xl text-xs font-bold border transition tap-active inline-flex items-center gap-1.5 ${activePosterMode === 'team' ? 'bg-[#064e3b] text-white border-[#064e3b] shadow-sm' : 'bg-white text-slate-600 border-slate-200 hover:bg-slate-50'}">
+                    <i class="fa-solid fa-users"></i> สกอร์รวมทีม
+                </button>
+            `;
+            const playerBtns = state.players.map(p => {
+                const isActive = activePosterMode === p.id;
+                const activeCls = p.team === 1
+                    ? 'bg-[#00337c] text-white border-[#00337c] shadow-sm'
+                    : 'bg-[#991b1b] text-white border-[#991b1b] shadow-sm';
+                const idleCls = p.team === 1
+                    ? 'bg-blue-50/60 text-blue-900 border-blue-200 hover:bg-blue-100/60'
+                    : 'bg-red-50/60 text-red-900 border-red-200 hover:bg-red-100/60';
+                const mini = p.avatar
+                    ? `<img src="${p.avatar}" class="w-6 h-6 rounded-full object-cover object-top bg-white">`
+                    : `<span class="w-6 h-6 rounded-full bg-white/30 text-[10px] font-bold flex items-center justify-center">${p.name.slice(0,1)}</span>`;
+                return `
+                    <button onclick="selectPosterMode('${p.id}')" class="pl-1.5 pr-3 py-1 rounded-xl text-xs font-bold border transition tap-active inline-flex items-center gap-1.5 ${isActive ? activeCls : idleCls}">
+                        ${mini} ${p.name}
+                    </button>
+                `;
+            }).join('');
+            sel.innerHTML = teamBtn + playerBtns;
+
+            const photoBar = document.getElementById('poster-photo-bar');
+            const clearBtn = document.getElementById('poster-clear-photo-btn');
+            const dlBtn = document.getElementById('btn-download-poster');
+            if (activePosterMode === 'team') {
+                photoBar.classList.add('hidden');
+                photoBar.classList.remove('flex');
+                dlBtn.innerHTML = `<i class="fa-solid fa-download"></i><span>ดาวน์โหลดโปสเตอร์รวมทีม PNG</span>`;
+            } else {
+                const p = state.players.find(x => x.id === activePosterMode);
+                photoBar.classList.remove('hidden');
+                photoBar.classList.add('flex');
+                clearBtn.classList.toggle('hidden', !(p && p.posterPhoto));
+                dlBtn.innerHTML = `<i class="fa-solid fa-download"></i><span>ดาวน์โหลดการ์ด ${p ? p.name : ''} PNG</span>`;
+            }
+
+            if (document.fonts && document.fonts.ready) {
+                document.fonts.ready.then(() => drawPoster());
+            } else {
+                drawPoster();
+            }
+        }
+
+        function selectPosterMode(mode) {
+            activePosterMode = mode;
+            renderAwardsView();
+        }
+
+        function selectPosterSize(size) {
+            activePosterSize = size;
+            const map = { '4:5': 'psize-45', '1:1': 'psize-11', '9:16': 'psize-916' };
+            Object.keys(map).forEach(k => {
+                const btn = document.getElementById(map[k]);
+                if (!btn) return;
+                if (k === size) {
+                    btn.className = 'px-3 py-1.5 rounded-lg text-[11px] font-bold border transition tap-active bg-[#064e3b] text-white border-[#064e3b] shadow-sm';
+                } else {
+                    btn.className = 'px-3 py-1.5 rounded-lg text-[11px] font-bold border transition tap-active bg-white text-slate-600 border-slate-200 hover:bg-slate-50';
+                }
+            });
+            drawPoster();
+        }
+
+        function uploadPlayerPosterPhoto(input) {
+            const file = input.files && input.files[0];
+            if (!file || activePosterMode === 'team') return;
+            const p = state.players.find(x => x.id === activePosterMode);
+            if (!p) return;
+            const reader = new FileReader();
+            reader.onload = (e) => {
+                const img = new Image();
+                img.onload = () => {
+                    const maxW = 1080;
+                    const ratio = Math.min(1, maxW / img.width);
+                    const c = document.createElement('canvas');
+                    c.width = Math.round(img.width * ratio);
+                    c.height = Math.round(img.height * ratio);
+                    c.getContext('2d').drawImage(img, 0, 0, c.width, c.height);
+                    p.posterPhoto = c.toDataURL('image/jpeg', 0.85);
+                    saveState();
+                    renderAwardsView();
+                    showToast(`อัปเดตรูปเด็ดของ ${p.name} แล้ว`);
+                };
+                img.src = e.target.result;
+            };
+            reader.readAsDataURL(file);
+        }
+
+        function clearPlayerPosterPhoto() {
+            const p = state.players.find(x => x.id === activePosterMode);
+            if (!p) return;
+            p.posterPhoto = null;
+            saveState();
+            renderAwardsView();
+        }
+
+        function roundRect(ctx, x, y, w, h, r) {
+            ctx.beginPath();
+            ctx.moveTo(x + r, y);
+            ctx.arcTo(x + w, y, x + w, y + h, r);
+            ctx.arcTo(x + w, y + h, x, y + h, r);
+            ctx.arcTo(x, y + h, x, y, r);
+            ctx.arcTo(x, y, x + w, y, r);
+            ctx.closePath();
+        }
+
+        function drawPoster() {
+            const sz = POSTER_SIZES[activePosterSize] || POSTER_SIZES['4:5'];
+            const canvas = document.getElementById('posterCanvas');
+            canvas.width = sz.w;
+            canvas.height = sz.h;
+
+            if (activePosterMode !== 'team') {
+                const p = state.players.find(x => x.id === activePosterMode);
+                if (p) return drawIndividualPoster(p);
+            }
+
+            const ctx = canvas.getContext('2d');
+            const W = 1080, H = 1350;
+            const scale = Math.min(sz.w / W, sz.h / H);
+            const offsetX = (sz.w - W * scale) / 2;
+            const offsetY = (sz.h - H * scale) / 2;
+
+            const loadImg = (src) => new Promise((resolve) => {
+                if (!src) return resolve(null);
+                const img = new Image();
+                img.onload = () => resolve(img);
+                img.onerror = () => resolve(null);
+                img.src = src;
+            });
+
+            return Promise.all(state.players.map(p => loadImg(p.avatar))).then((loadedImgs) => {
+                const avatarMap = {};
+                state.players.forEach((p, idx) => { avatarMap[p.id] = loadedImgs[idx]; });
+
+                // Clean Minimal Light Background
+                const bgFull = ctx.createLinearGradient(0, 0, 0, sz.h);
+                bgFull.addColorStop(0, '#ffffff');
+                bgFull.addColorStop(0.5, '#f8fafc');
+                bgFull.addColorStop(1, '#e2e8f0');
+                ctx.fillStyle = bgFull;
+                ctx.fillRect(0, 0, sz.w, sz.h);
+
+                ctx.save();
+                ctx.translate(offsetX, offsetY);
+                ctx.scale(scale, scale);
+
+                // Minimal Inner Border
+                ctx.strokeStyle = '#cbd5e1';
+                ctx.lineWidth = 3;
+                roundRect(ctx, 36, 36, W - 72, H - 72, 36);
+                ctx.stroke();
+
+                // Header
+                ctx.textAlign = 'center';
+                ctx.fillStyle = '#064e3b';
+                ctx.font = '700 24px "Google Sans Thai Loopless", "Noto Sans Thai", sans-serif';
+                ctx.fillText('OFFICIAL MATCH SUMMARY', W / 2, 118);
+
+                ctx.fillStyle = '#0f172a';
+                ctx.font = '700 62px "Google Sans Thai Loopless", "Noto Sans Thai", sans-serif';
+                ctx.fillText(state.title, W / 2, 192);
+
+                const cleanSubtitle = (state.subtitle || '').split('•')[0].trim();
+                ctx.fillStyle = '#475569';
+                ctx.font = '500 28px "Google Sans Thai Loopless", "Noto Sans Thai", sans-serif';
+                ctx.fillText(cleanSubtitle, W / 2, 240);
+
+                // Mode badge
+                ctx.fillStyle = '#e2e8f0';
+                roundRect(ctx, W / 2 - 210, 272, 420, 52, 26);
+                ctx.fill();
+                ctx.fillStyle = '#0f172a';
+                ctx.font = '700 24px "Google Sans Thai Loopless", "Noto Sans Thai", sans-serif';
+                ctx.fillText(`โหมด: ${getModeObj().name}`, W / 2, 306);
+
+                // Team Cards
+                const t1 = getTeamTotals(1);
+                const t2 = getTeamTotals(2);
+
+                const drawTeamBox = (x, teamNum, bg, border, score) => {
+                    const members = state.players.filter(p => p.team === teamNum);
+                    ctx.fillStyle = bg;
+                    roundRect(ctx, x, 370, 425, 310, 28);
+                    ctx.fill();
+                    ctx.strokeStyle = border;
+                    ctx.lineWidth = 4;
+                    ctx.stroke();
+
+                    ctx.fillStyle = '#ffffff';
+                    ctx.font = '700 32px "Google Sans Thai Loopless", "Noto Sans Thai", sans-serif';
+                    ctx.fillText(state.teamNames[teamNum], x + 212, 420);
+
+                    // Avatars row
+                    const avSize = 96;
+                    const gap = 22;
+                    const totalW = members.length * avSize + Math.max(0, members.length - 1) * gap;
+                    let startX = x + (425 - totalW) / 2;
+                    members.forEach((m) => {
+                        const img = avatarMap[m.id];
+                        if (img) {
+                            const ir = img.width / img.height;
+                            let dw = avSize, dh = avSize, dx = startX, dy = 442;
+                            if (ir > 1) {
+                                dh = avSize / ir;
+                                dy = 442 + (avSize - dh);
+                            } else {
+                                dw = avSize * ir;
+                                dx = startX + (avSize - dw) / 2;
+                            }
+                            ctx.drawImage(img, dx, dy, dw, dh);
+                        } else {
+                            ctx.save();
+                            roundRect(ctx, startX, 442, avSize, avSize, 18);
+                            ctx.clip();
+                            ctx.fillStyle = 'rgba(255,255,255,0.18)';
+                            ctx.fillRect(startX, 442, avSize, avSize);
+                            ctx.fillStyle = '#ffffff';
+                            ctx.font = '700 32px "Google Sans Thai Loopless", "Noto Sans Thai", sans-serif';
+                            ctx.fillText(m.name.slice(0,2), startX + avSize / 2, 502);
+                            ctx.restore();
+                            ctx.strokeStyle = 'rgba(255,255,255,0.5)';
+                            ctx.lineWidth = 2;
+                            roundRect(ctx, startX, 442, avSize, avSize, 18);
+                            ctx.stroke();
+                        }
+
+                        ctx.fillStyle = '#ffffff';
+                        ctx.font = '600 22px "Google Sans Thai Loopless", "Noto Sans Thai", sans-serif';
+                        ctx.fillText(m.name, startX + avSize / 2, 568);
+                        startX += avSize + gap;
+                    });
+
+                    ctx.fillStyle = '#ffffff';
+                    ctx.font = '700 72px "Google Sans Thai Loopless", "Noto Sans Thai", sans-serif';
+                    ctx.fillText(score !== null ? `${score}` : '-', x + 212, 650);
+                };
+
+                drawTeamBox(80, 1, '#0f3f8c', '#60a5fa', t1.total);
+                drawTeamBox(575, 2, '#991b1b', '#f87171', t2.total);
+
+                ctx.fillStyle = '#d97706';
+                ctx.font = '700 44px "Google Sans Thai Loopless", "Noto Sans Thai", sans-serif';
+                ctx.fillText('VS', W / 2, 540);
+
+                // Table
+                const tableY = 735;
+                ctx.save();
+                ctx.shadowColor = 'rgba(15, 23, 42, 0.08)';
+                ctx.shadowBlur = 24;
+                ctx.shadowOffsetY = 8;
+                ctx.fillStyle = '#ffffff';
+                roundRect(ctx, 80, tableY, W - 160, 76 + state.players.length * 76, 24);
+                ctx.fill();
+                ctx.restore();
+
+                ctx.strokeStyle = '#e2e8f0';
+                ctx.lineWidth = 2;
+                roundRect(ctx, 80, tableY, W - 160, 76 + state.players.length * 76, 24);
+                ctx.stroke();
+
+                ctx.fillStyle = '#0f172a';
+                roundRect(ctx, 80, tableY, W - 160, 70, 24);
+                ctx.fill();
+                ctx.fillRect(80, tableY + 40, W - 160, 30);
+
+                ctx.fillStyle = '#f8fafc';
+                ctx.font = '700 26px "Google Sans Thai Loopless", "Noto Sans Thai", sans-serif';
+                ctx.textAlign = 'left';
+                ctx.fillText('นักกอล์ฟ', 120, tableY + 45);
+                ctx.textAlign = 'center';
+                ctx.fillText('หลุม', 510, tableY + 45);
+                ctx.fillText('Gross', 650, tableY + 45);
+                ctx.fillText('Net', 790, tableY + 45);
+                ctx.fillText('Pts', 920, tableY + 45);
+
+                state.players.forEach((p, idx) => {
+                    const ry = tableY + 70 + idx * 76;
+                    if (idx % 2 === 1) {
+                        ctx.fillStyle = '#f8fafc';
+                        ctx.fillRect(80, ry, W - 160, 76);
+                    }
+                    const st = getPlayerStats(p);
+                    const img = avatarMap[p.id];
+                    const cx = 136, cy = ry + 38;
+                    ctx.save();
+                    ctx.beginPath();
+                    ctx.arc(cx, cy, 24, 0, Math.PI * 2);
+                    ctx.clip();
+                    if (img) {
+                        ctx.drawImage(img, cx - 24, cy - 24, 48, 48);
+                    } else {
+                        ctx.fillStyle = p.team === 1 ? '#00337c' : '#991b1b';
+                        ctx.fillRect(cx - 24, cy - 24, 48, 48);
+                        ctx.fillStyle = '#fff';
+                        ctx.font = '700 20px "Google Sans Thai Loopless", "Noto Sans Thai", sans-serif';
+                        ctx.textAlign = 'center';
+                        ctx.fillText(p.name.slice(0,1), cx, cy + 7);
+                    }
+                    ctx.restore();
+
+                    ctx.textAlign = 'left';
+                    ctx.fillStyle = '#0f172a';
+                    ctx.font = '700 30px "Google Sans Thai Loopless", "Noto Sans Thai", sans-serif';
+                    ctx.fillText(p.name, 178, ry + 48);
+
+                    ctx.textAlign = 'center';
+                    ctx.fillStyle = '#475569';
+                    ctx.font = '600 28px "Google Sans Thai Loopless", "Noto Sans Thai", sans-serif';
+                    ctx.fillText(`${st.played}`, 510, ry + 48);
+                    ctx.fillStyle = '#0f172a';
+                    ctx.font = '700 30px "Google Sans Thai Loopless", "Noto Sans Thai", sans-serif';
+                    ctx.fillText(st.gross !== null ? `${st.gross}` : '-', 650, ry + 48);
+                    ctx.fillStyle = '#064e3b';
+                    ctx.fillText(st.net !== null ? `${st.net}` : '-', 790, ry + 48);
+                    ctx.fillStyle = '#d97706';
+                    ctx.fillText(st.played > 0 ? `${st.stableford}` : '-', 920, ry + 48);
+                });
+
+                // Winner Banner with Gold Trophy at the bottom
+                const bannerY = tableY + 76 + state.players.length * 76 + 44;
+                const bannerH = 148;
+                let winBg = '#f1f5f9', winBorder = '#cbd5e1', winText = '#475569';
+                let winTitle = 'รอสรุปผลการแข่งขัน';
+                let winSub = 'บันทึกสกอร์ให้ครบเพื่อประกาศแชมป์';
+
+                if (t1.total !== null && t2.total !== null) {
+                    if (t1.total < t2.total) {
+                        const diff = Number((t2.total - t1.total).toFixed(1));
+                        winBg = '#0f3f8c'; winBorder = '#fbbf24'; winText = '#ffffff';
+                        winTitle = `${state.teamNames[1]} WIN!`;
+                        winSub = `ชนะไปด้วยส่วนต่าง ${diff} สโตรก`;
+                    } else if (t2.total < t1.total) {
+                        const diff = Number((t1.total - t2.total).toFixed(1));
+                        winBg = '#991b1b'; winBorder = '#fbbf24'; winText = '#ffffff';
+                        winTitle = `${state.teamNames[2]} WIN!`;
+                        winSub = `ชนะไปด้วยส่วนต่าง ${diff} สโตรก`;
+                    } else {
+                        winBg = '#fef3c7'; winBorder = '#f59e0b'; winText = '#92400e';
+                        winTitle = 'เสมอกัน (ALL SQUARE)';
+                        winSub = `ทั้งสองทีมทำสกอร์เท่ากันที่ ${t1.total}`;
+                    }
+                }
+
+                ctx.save();
+                ctx.shadowColor = 'rgba(15, 23, 42, 0.12)';
+                ctx.shadowBlur = 20;
+                ctx.shadowOffsetY = 6;
+                ctx.fillStyle = winBg;
+                roundRect(ctx, 80, bannerY, W - 160, bannerH, 28);
+                ctx.fill();
+                ctx.restore();
+
+                ctx.strokeStyle = winBorder;
+                ctx.lineWidth = 4;
+                roundRect(ctx, 80, bannerY, W - 160, bannerH, 28);
+                ctx.stroke();
+
+                // Gold Trophy Icon (Canvas drawing)
+                const drawGoldTrophy = (tx, ty) => {
+                    ctx.save();
+                    ctx.translate(tx, ty);
+                    const g = ctx.createLinearGradient(-28, -32, 28, 32);
+                    g.addColorStop(0, '#fef08a');
+                    g.addColorStop(0.5, '#f59e0b');
+                    g.addColorStop(1, '#b45309');
+                    ctx.fillStyle = g;
+                    ctx.strokeStyle = '#fef08a';
+                    ctx.lineWidth = 3;
+                    // Handles
+                    ctx.beginPath(); ctx.arc(-26, -12, 12, Math.PI * 0.5, Math.PI * 1.5); ctx.stroke();
+                    ctx.beginPath(); ctx.arc(26, -12, 12, -Math.PI * 0.5, Math.PI * 0.5); ctx.stroke();
+                    // Cup
+                    ctx.beginPath();
+                    ctx.moveTo(-24, -28); ctx.lineTo(24, -28);
+                    ctx.quadraticCurveTo(22, 8, 0, 12);
+                    ctx.quadraticCurveTo(-22, 8, -24, -28);
+                    ctx.closePath(); ctx.fill();
+                    // Stem & base
+                    ctx.fillRect(-5, 10, 10, 14);
+                    roundRect(ctx, -18, 22, 36, 9, 4); ctx.fill();
+                    ctx.restore();
+                };
+                drawGoldTrophy(168, bannerY + bannerH / 2);
+                drawGoldTrophy(W - 168, bannerY + bannerH / 2);
+
+                ctx.textAlign = 'center';
+                ctx.fillStyle = winText;
+                ctx.font = '700 44px "Google Sans Thai Loopless", "Noto Sans Thai", sans-serif';
+                ctx.fillText(winTitle, W / 2, bannerY + 68);
+                ctx.fillStyle = (t1.total !== null && t2.total !== null && t1.total !== t2.total) ? '#fde68a' : '#64748b';
+                ctx.font = '600 24px "Google Sans Thai Loopless", "Noto Sans Thai", sans-serif';
+                ctx.fillText(winSub, W / 2, bannerY + 110);
+
+                ctx.restore();
+            });
+        }
+
+        function drawIndividualPoster(p) {
+            const sz = POSTER_SIZES[activePosterSize] || POSTER_SIZES['4:5'];
+            const canvas = document.getElementById('posterCanvas');
+            const ctx = canvas.getContext('2d');
+            const W = sz.w, H = sz.h;
+            const yShift = H - 1350;
+            const isBlue = p.team === 1;
+
+            const loadImg = (src) => new Promise((resolve) => {
+                if (!src) return resolve(null);
+                const img = new Image();
+                img.onload = () => resolve(img);
+                img.onerror = () => resolve(null);
+                img.src = src;
+            });
+
+            return loadImg(p.posterPhoto || p.avatar).then((img) => {
+                // Background
+                const bg = ctx.createLinearGradient(0, 0, 0, H);
+                bg.addColorStop(0, isBlue ? '#0f172a' : '#2a0808');
+                bg.addColorStop(1, isBlue ? '#00337c' : '#7f1d1d');
+                ctx.fillStyle = bg;
+                ctx.fillRect(0, 0, W, H);
+
+                if (img) {
+                    // Cover draw
+                    const ir = img.width / img.height;
+                    const cr = W / H;
+                    let dw = W, dh = H, dx = 0, dy = 0;
+                    if (ir > cr) {
+                        dw = H * ir;
+                        dx = (W - dw) / 2;
+                    } else {
+                        dh = W / ir;
+                        dy = 0;
+                    }
+                    ctx.drawImage(img, dx, dy, dw, dh);
+                }
+
+                // Top meta bar
+                const topGrad = ctx.createLinearGradient(0, 0, 0, 180);
+                topGrad.addColorStop(0, 'rgba(0,0,0,0.65)');
+                topGrad.addColorStop(1, 'rgba(0,0,0,0)');
+                ctx.fillStyle = topGrad;
+                ctx.fillRect(0, 0, W, 180);
+
+                ctx.textAlign = 'left';
+                ctx.fillStyle = '#ffffff';
+                ctx.font = '700 28px "Google Sans Thai Loopless", "Noto Sans Thai", sans-serif';
+                ctx.fillText(state.title.toUpperCase(), 52, 68);
+                ctx.fillStyle = 'rgba(255,255,255,0.85)';
+                ctx.font = '500 22px "Google Sans Thai Loopless", "Noto Sans Thai", sans-serif';
+                ctx.fillText((state.subtitle || '').split('•')[0].trim(), 52, 102);
+
+                ctx.textAlign = 'right';
+                ctx.fillStyle = '#fde68a';
+                ctx.font = '700 26px "Google Sans Thai Loopless", "Noto Sans Thai", sans-serif';
+                ctx.fillText(state.teamNames[p.team], W - 52, 72);
+
+                // Angled bottom LPGA overlay
+                const peakY = 855 + yShift;
+                const sideY = 935 + yShift;
+
+                const fadeGrad = ctx.createLinearGradient(0, peakY - 120, 0, H);
+                fadeGrad.addColorStop(0, 'rgba(0,0,0,0)');
+                fadeGrad.addColorStop(1, 'rgba(0,0,0,0.75)');
+                ctx.fillStyle = fadeGrad;
+                ctx.fillRect(0, peakY - 120, W, H - (peakY - 120));
+
+                ctx.beginPath();
+                ctx.moveTo(0, sideY);
+                ctx.lineTo(W / 2, peakY);
+                ctx.lineTo(W, sideY);
+                ctx.lineTo(W, H);
+                ctx.lineTo(0, H);
+                ctx.closePath();
+                const ovGrad = ctx.createLinearGradient(0, peakY, 0, H);
+                ovGrad.addColorStop(0, isBlue ? 'rgba(0, 51, 124, 0.80)' : 'rgba(153, 27, 27, 0.80)');
+                ovGrad.addColorStop(1, isBlue ? 'rgba(2, 24, 58, 0.96)' : 'rgba(69, 10, 10, 0.96)');
+                ctx.fillStyle = ovGrad;
+                ctx.fill();
+
+                ctx.beginPath();
+                ctx.moveTo(0, sideY);
+                ctx.lineTo(W / 2, peakY);
+                ctx.lineTo(W, sideY);
+                ctx.strokeStyle = '#fbbf24';
+                ctx.lineWidth = 7;
+                ctx.stroke();
+
+                const st = getPlayerStats(p);
+                ctx.textAlign = 'center';
+                ctx.fillStyle = '#ffffff';
+                ctx.font = '700 58px "Google Sans Thai Loopless", "Noto Sans Thai", sans-serif';
+                ctx.fillText(p.name, W / 2, 985 + yShift);
+
+                ctx.fillStyle = '#fde68a';
+                ctx.font = '700 24px "Google Sans Thai Loopless", "Noto Sans Thai", sans-serif';
+                ctx.fillText(`HC ${p.hc}   •   NET ${st.net ?? '-'}   •   ${st.played > 0 ? st.stableford : '-'} PTS`, W / 2, 1025 + yShift);
+
+                const drawRow = (startIdx, y) => {
+                    const startX = 96;
+                    const step = 82;
+                    for (let i = 0; i < 9; i++) {
+                        const idx = startIdx + i;
+                        const x = startX + i * step;
+                        const sc = p.scores[idx];
+                        const par = state.holes[idx].par;
+                        if (sc !== null) {
+                            if (sc < par) {
+                                // Birdie/Eagle circle
+                                ctx.strokeStyle = '#ffffff';
+                                ctx.lineWidth = 3;
+                                ctx.beginPath();
+                                ctx.arc(x, y - 10, 26, 0, Math.PI * 2);
+                                ctx.stroke();
+                                if (sc <= par - 2) {
+                                    ctx.beginPath();
+                                    ctx.arc(x, y - 10, 20, 0, Math.PI * 2);
+                                    ctx.stroke();
+                                }
+                            } else if (sc > par) {
+                                // Bogey+ square
+                                ctx.strokeStyle = 'rgba(255,255,255,0.75)';
+                                ctx.lineWidth = 3;
+                                ctx.strokeRect(x - 24, y - 34, 48, 48);
+                            }
+                        }
+                        ctx.fillStyle = '#ffffff';
+                        ctx.font = '700 32px "Google Sans Thai Loopless", "Noto Sans Thai", sans-serif';
+                        ctx.textAlign = 'center';
+                        ctx.fillText(sc !== null ? `${sc}` : '-', x, y + 2);
+                    }
+                };
+
+                drawRow(0, 1110 + yShift);
+                ctx.strokeStyle = 'rgba(255,255,255,0.5)';
+                ctx.lineWidth = 3;
+                ctx.beginPath();
+                ctx.moveTo(64, 1166 + yShift);
+                ctx.lineTo(800, 1166 + yShift);
+                ctx.stroke();
+                drawRow(9, 1226 + yShift);
+
+                ctx.save();
+                ctx.translate(838, 1170 + yShift);
+                ctx.rotate(-Math.PI / 2);
+                ctx.textAlign = 'center';
+                ctx.fillStyle = 'rgba(255,255,255,0.75)';
+                ctx.font = '700 22px "Google Sans Thai Loopless", "Noto Sans Thai", sans-serif';
+                ctx.fillText('GROSS', 0, 0);
+                ctx.restore();
+
+                ctx.textAlign = 'center';
+                ctx.fillStyle = '#ffffff';
+                ctx.font = '700 132px "Google Sans Thai Loopless", "Noto Sans Thai", sans-serif';
+                ctx.fillText(st.gross !== null ? `${st.gross}` : '-', 942, 1212 + yShift);
+            });
+        }
+
+        function downloadPoster() {
+            Promise.resolve(drawPoster()).then(() => {
+                const canvas = document.getElementById('posterCanvas');
+                const a = document.createElement('a');
+                const sizeTag = activePosterSize.replace(':', 'x');
+                a.download = activePosterMode === 'team'
+                    ? `Muang-Ake-Team-${sizeTag}.png`
+                    : `Muang-Ake-${activePosterMode}-${sizeTag}.png`;
+                a.href = canvas.toDataURL('image/png');
+                a.click();
+                showToast('ดาวน์โหลดโปสเตอร์เรียบร้อย');
+            });
+        }
+
+        function sharePoster() {
+            Promise.resolve(drawPoster()).then(() => {
+                const canvas = document.getElementById('posterCanvas');
+                canvas.toBlob(async (blob) => {
+                    if (!blob) return downloadPoster();
+                    const file = new File([blob], 'muang-ake-poster.png', { type: 'image/png' });
+                    if (navigator.canShare && navigator.canShare({ files: [file] })) {
+                        try {
+                            await navigator.share({ files: [file], title: state.title });
+                        } catch (e) {}
+                    } else {
+                        downloadPoster();
+                    }
+                }, 'image/png');
+            });
+        }
+
+        // ==================== TAB 4: SETTINGS ====================
+        function renderSettingsView() {
+            document.getElementById('set-format-grid').innerHTML = GAME_MODES.map(m => {
+                const active = state.mode === m.id;
+                return `
+                    <button onclick="state.mode='${m.id}'; saveState(); renderAll(); showToast('เปลี่ยนโหมดเป็น ${m.name}');" class="text-left p-3 rounded-xl border-2 transition tap-active ${active ? 'border-[#064e3b] bg-emerald-50/70' : 'border-slate-200 bg-white hover:bg-slate-50'}">
+                        <div class="font-bold text-sm ${active ? 'text-[#064e3b]' : 'text-slate-800'}">${m.name}</div>
+                        <div class="text-xs text-slate-500 mt-0.5">${m.desc}</div>
+                    </button>
+                `;
+            }).join('');
+
+            document.getElementById('set-title').value = state.title;
+            document.getElementById('set-subtitle').value = state.subtitle;
+            document.getElementById('set-t1-name').value = state.teamNames[1];
+            document.getElementById('set-t2-name').value = state.teamNames[2];
+
+            document.getElementById('set-players-list').innerHTML = state.players.map(p => `
+                <div class="border border-slate-200 rounded-xl p-2.5 flex flex-wrap items-center gap-2.5 bg-slate-50/50">
+                    <label class="relative cursor-pointer shrink-0" title="เปลี่ยนรูปโปรไฟล์">
+                        ${p.avatar
+                            ? `<img src="${p.avatar}" class="w-11 h-11 rounded-xl object-cover object-top border border-slate-300">`
+                            : `<div class="w-11 h-11 rounded-xl ${p.team===1?'bg-[#00337c]':'bg-[#991b1b]'} text-white flex items-center justify-center font-bold text-sm">${p.name.slice(0,2)}</div>`
+                        }
+                        <span class="absolute -bottom-1 -right-1 w-5 h-5 rounded-full bg-amber-400 text-slate-900 flex items-center justify-center text-[10px] shadow"><i class="fa-solid fa-camera"></i></span>
+                        <input type="file" accept="image/*" class="hidden" onchange="uploadPlayerAvatar('${p.id}', this)">
+                    </label>
+                    <input type="text" value="${p.name}" onchange="updatePlayerField('${p.id}', 'name', this.value)" class="flex-1 min-w-[90px] px-2.5 py-1.5 bg-white border border-slate-200 rounded-lg text-sm font-bold">
+                    <select onchange="updatePlayerField('${p.id}', 'team', Number(this.value))" class="px-2 py-1.5 bg-white border border-slate-200 rounded-lg text-xs font-bold">
+                        <option value="1" ${p.team===1?'selected':''}>${state.teamNames[1]}</option>
+                        <option value="2" ${p.team===2?'selected':''}>${state.teamNames[2]}</option>
+                    </select>
+                    <select onchange="updatePlayerField('${p.id}', 'gender', this.value)" class="px-2 py-1.5 bg-white border border-slate-200 rounded-lg text-xs font-bold">
+                        <option value="M" ${p.gender==='M'?'selected':''}>♂</option>
+                        <option value="F" ${p.gender==='F'?'selected':''}>♀</option>
+                    </select>
+                    <div class="inline-flex items-center gap-1 bg-white border border-slate-200 rounded-lg px-2 py-1">
+                        <span class="text-[10px] text-slate-500 font-bold">HC</span>
+                        <input type="number" min="0" max="54" value="${p.hc}" onchange="updatePlayerField('${p.id}', 'hc', Number(this.value))" class="w-10 text-center text-xs font-bold focus:outline-none">
+                    </div>
+                    <button onclick="removePlayer('${p.id}')" class="w-8 h-8 rounded-lg bg-red-50 hover:bg-red-100 text-red-600 flex items-center justify-center shrink-0 tap-active" title="ลบผู้เล่น">
+                        <i class="fa-solid fa-trash-can text-xs"></i>
+                    </button>
+                </div>
+            `).join('');
+        }
+
+        function uploadPlayerAvatar(playerId, input) {
+            const file = input.files && input.files[0];
+            if (!file) return;
+            const p = state.players.find(x => x.id === playerId);
+            if (!p) return;
+            const reader = new FileReader();
+            reader.onload = (e) => {
+                const img = new Image();
+                img.onload = () => {
+                    const maxSize = 320;
+                    const ratio = Math.min(1, maxSize / Math.max(img.width, img.height));
+                    const c = document.createElement('canvas');
+                    c.width = Math.round(img.width * ratio);
+                    c.height = Math.round(img.height * ratio);
+                    c.getContext('2d').drawImage(img, 0, 0, c.width, c.height);
+                    const isPng = file.type === 'image/png';
+                    p.avatar = isPng ? c.toDataURL('image/png') : c.toDataURL('image/jpeg', 0.85);
+                    saveState();
+                    renderAll();
+                    showToast(`อัปเดตรูปของ ${p.name} แล้ว`);
+                };
+                img.src = e.target.result;
+            };
+            reader.readAsDataURL(file);
+        }
+
+        function updateEventMeta() {
+            state.title = document.getElementById('set-title').value.trim() || 'Muang Ake Golf Battle';
+            state.subtitle = document.getElementById('set-subtitle').value.trim();
+            state.teamNames[1] = document.getElementById('set-t1-name').value.trim() || 'ทีม 1';
+            state.teamNames[2] = document.getElementById('set-t2-name').value.trim() || 'ทีม 2';
+            saveState();
+            renderAll();
+        }
+
+        function updatePlayerField(id, field, val) {
+            const p = state.players.find(x => x.id === id);
+            if (!p) return;
+            p[field] = val;
+            saveState();
+            renderAll();
+        }
+
+        function addPlayer() {
+            const newId = 'p' + Date.now();
+            state.players.push({
+                id: newId,
+                name: `ผู้เล่น ${state.players.length + 1}`,
+                team: state.players.filter(p=>p.team===1).length <= state.players.filter(p=>p.team===2).length ? 1 : 2,
+                gender: 'M',
+                hc: 18,
+                avatar: null,
+                posterPhoto: null,
+                scores: Array(18).fill(null),
+            });
+            saveState();
+            renderAll();
+            showToast('เพิ่มผู้เล่นใหม่แล้ว');
+        }
+
+        function removePlayer(id) {
+            if (state.players.length <= 2) {
+                showToast('ต้องมีผู้เล่นอย่างน้อย 2 คน');
+                return;
+            }
+            state.players = state.players.filter(p => p.id !== id);
+            if (activePosterMode === id) activePosterMode = 'team';
+            if (focusedPlayerId === id) focusedPlayerId = null;
+            saveState();
+            renderAll();
+        }
+
+        function openConfirmReset() {
+            const m = document.getElementById('confirm-modal');
+            m.classList.remove('hidden');
+            m.classList.add('flex');
+        }
+
+        function closeConfirmReset() {
+            const m = document.getElementById('confirm-modal');
+            m.classList.add('hidden');
+            m.classList.remove('flex');
+        }
+
+        function confirmResetScores() {
+            state.players.forEach(p => { p.scores = Array(18).fill(null); });
+            saveState();
+            closeConfirmReset();
+            renderAll();
+            showToast('ล้างสกอร์ทั้งหมดเรียบร้อย');
+        }
+
+        function renderAll() {
+            renderHeader();
+            renderLeaderboard();
+            renderScoringView();
+            if (activeTab === 'awards') renderAwardsView();
+            renderSettingsView();
+        }
+
+        window.onload = function() {
+            renderAll();
+        };
+    </script>
+</body>
+</html>
