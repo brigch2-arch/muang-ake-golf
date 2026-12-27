@@ -349,6 +349,17 @@
                     <i class="fa-solid fa-trash-can mr-1"></i> ล้างสกอร์ทั้งหมด
                 </button>
             </div>
+
+            <!-- Admin Export / Sync to GitHub -->
+            <div class="bg-emerald-50/70 rounded-2xl shadow-sm border border-emerald-200 p-4 flex flex-col sm:flex-row items-center justify-between gap-3">
+                <div>
+                    <h3 class="text-sm font-bold text-[#064e3b]"><i class="fa-solid fa-cloud-arrow-up mr-1"></i> สำหรับแอดมิน: บันทึกให้ทุกคนเห็นเหมือนกัน</h3>
+                    <p class="text-xs text-slate-600 mt-0.5">กดดาวน์โหลดไฟล์ <b>data.json</b> แล้วนำไปอัปโหลดวางคู่กับ <b>index.html</b> ใน GitHub ทุกคนที่เปิดเว็บจะเห็นรูป ทีม และคะแนนเดียวกันทันทีครับ</p>
+                </div>
+                <button onclick="exportDataJson()" class="bg-[#064e3b] hover:bg-emerald-800 text-white font-bold text-xs px-4 py-2.5 rounded-xl tap-active transition whitespace-nowrap shrink-0">
+                    <i class="fa-solid fa-download mr-1"></i> ดาวน์โหลด data.json
+                </button>
+            </div>
         </section>
     </main>
 
@@ -1587,6 +1598,36 @@
             showToast('ล้างสกอร์ทั้งหมดเรียบร้อย');
         }
 
+        function exportDataJson() {
+            try {
+                const blob = new Blob([JSON.stringify(state)], { type: 'application/json' });
+                const url = URL.createObjectURL(blob);
+                const a = document.createElement('a');
+                a.href = url;
+                a.download = 'data.json';
+                a.click();
+                URL.revokeObjectURL(url);
+                showToast('ดาวน์โหลด data.json เรียบร้อย! นำไปวางคู่กับ index.html บน GitHub ได้เลย');
+            } catch (e) {
+                showToast('ไม่สามารถส่งออกไฟล์ได้');
+            }
+        }
+
+        async function loadSharedDataJson() {
+            try {
+                const res = await fetch('./data.json?v=' + Date.now(), { cache: 'no-store' });
+                if (!res.ok) return;
+                const shared = await res.json();
+                if (shared && Array.isArray(shared.players) && Array.isArray(shared.holes)) {
+                    state = shared;
+                    saveState();
+                    renderAll();
+                }
+            } catch (e) {
+                // No data.json found yet, keep local state
+            }
+        }
+
         function renderAll() {
             renderHeader();
             renderLeaderboard();
@@ -1595,8 +1636,9 @@
             renderSettingsView();
         }
 
-        window.onload = function() {
+        window.onload = async function() {
             renderAll();
+            await loadSharedDataJson();
         };
     </script>
 </body>
